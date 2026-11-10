@@ -1,84 +1,105 @@
-# React.js Learning Projects Repository
+# React.js Learning Projects
 
-## Overview
+Seven small apps I built while learning React. Each one focuses on a single concept, from `useState` and custom hooks to the Context API, Redux Toolkit, and a full blog with auth and a backend.
 
-This repository contains projects created during my React.js learning journey. Each project demonstrates a specific concept or feature in React.js.
+All projects use **React 18**, **Vite** and **Tailwind CSS**.
 
-## Projects
+| # | Project | Concepts |
+|---|---------|----------|
+| 1 | [Color Changer](#1-color-changer) | `useState`, event handling, rendering lists |
+| 2 | [Password Generator](#2-password-generator) | `useState`, `useCallback`, `useEffect`, `useRef`, Clipboard API |
+| 3 | [Currency Converter](#3-currency-converter) | Custom hooks, fetching data, controlled inputs, `useId`, `useMemo` |
+| 4 | [Theme Toggler](#4-theme-toggler) | Context API, Tailwind dark mode, `localStorage` |
+| 5 | [Todo (Context + localStorage)](#5-todo-context--localstorage) | Context API, CRUD, persisting state |
+| 6 | [Todo (Redux Toolkit)](#6-todo-redux-toolkit) | `createSlice`, `configureStore`, `useSelector`, `useDispatch` |
+| 7 | [MegaBlog](#7-megablog) | React Router, Redux Toolkit, React Hook Form, Appwrite, TinyMCE |
 
-1. **color-changer**
+---
 
-   - Description: A simple React app that allows users to change the background color of the page dynamically.
-   - Path: projects/color-changer
-   - Concepts Covered: State management, event handling.
+## 1. Color Changer
 
-2. **password-generator**
+Click a color and the page background changes. The selected color is highlighted.
 
-   - Description: A React app that generates random secure passwords based on user preferences (length, inclusion of special characters, etc.).
-   - Path: projects/password-generator
-   - Concepts Covered: Form handling, state management.
+![Color Changer](docs/screenshots/color-changer.png)
 
-3. **currency-converter**
+## 2. Password Generator
 
-   - Description: A React app that converts currencies using real-time exchange rates fetched from an API.
-   - Path: projects/currency-converter
-   - Concepts Covered: API integration, state management, form handling.
+Generates a random password with a chosen length, optionally including numbers and symbols.
 
-4. **theme-toggler**
+- Uses `crypto.getRandomValues` (not `Math.random`) for secure randomness.
+- Every selected character type is guaranteed to appear at least once.
+- Strength meter, one-click copy, and a "Generate new password" button.
 
-   - Description: A React app that toggles between light and dark themes on the webpage using state management.
-   - Path: projects/theme-toggler
-   - Concepts Covered: State management, CSS classes, dynamic styling.
+| Desktop | Mobile |
+|---|---|
+| ![Password Generator](docs/screenshots/password-generator.png) | ![Password Generator mobile](docs/screenshots/mobile-password-generator.png) |
 
-5. **todo-localstorage-context**
+## 3. Currency Converter
 
-   - Description: A React app that lets users manage a to-do list with persistence using localStorage and global state management via React Context API.
-   - Path: projects/todo-localstorage-context
-   - Concepts Covered: Context API, localStorage, state management, and CRUD operations.
+Converts between 300+ currencies using live rates from the free [fawazahmed0 currency API](https://github.com/fawazahmed0/exchange-api).
 
-6. **todo-redux-toolkit**
+- The `useCurrencyInfo` custom hook fetches rates and handles loading, errors, and cancelling requests when the currency changes.
+- Converts as you type, has a swap button, and shows the current rate.
+- Popular currencies (USD, EUR, GBP, PKR…) appear at the top of the list.
 
-   - Description: A to-do app built with Redux Toolkit for state management.
-   - Path: projects/todo-redux-toolkit
-   - Concepts Covered: Redux Toolkit, state management, CRUD operations, dynamic styling.
+| Desktop | Mobile |
+|---|---|
+| ![Currency Converter](docs/screenshots/currency-converter.png) | ![Currency Converter mobile](docs/screenshots/mobile-currency-converter.png) |
 
-## Setup Instructions
+## 4. Theme Toggler
 
-Clone the repository:
+A product card with a light/dark switch. The theme is shared through React Context, applied with Tailwind's `dark:` classes, and remembered in `localStorage`.
+
+| Light | Dark |
+|---|---|
+| ![Theme Toggler light](docs/screenshots/theme-toggler-light.png) | ![Theme Toggler dark](docs/screenshots/theme-toggler-dark.png) |
+
+## 5. Todo (Context + localStorage)
+
+Add, edit, complete and delete todos. State lives in a React Context provider and is saved to `localStorage`, so todos survive a page reload.
+
+| Desktop | Mobile |
+|---|---|
+| ![Todo with Context](docs/screenshots/todo-localstorage-context.png) | ![Todo with Context mobile](docs/screenshots/mobile-todo-localstorage-context.png) |
+
+## 6. Todo (Redux Toolkit)
+
+The same todo idea built with Redux Toolkit: a `todoSlice` with `addTodo`, `updateTodo`, `toggleTodo` and `removeTodo`, and IDs from `nanoid`.
+
+![Todo with Redux Toolkit](docs/screenshots/todo-redux-toolkit.png)
+
+## 7. MegaBlog
+
+A blog where users sign up, log in, and write posts with a rich text editor and a featured image.
+
+- **Auth:** sign up, log in and log out with Appwrite. Auth state is kept in Redux.
+- **Protected routes:** an `AuthLayout` wrapper redirects users based on whether they're logged in.
+- **Posts:** create, edit and delete posts. The slug is generated automatically from the title. Only the author sees Edit and Delete.
+- **Forms:** React Hook Form, a TinyMCE editor wired in with `Controller`, and image upload to Appwrite Storage.
+
+| Posts | Post |
+|---|---|
+| ![MegaBlog home](docs/screenshots/blog-home.png) | ![MegaBlog post](docs/screenshots/blog-post.png) |
+
+| Write a post | Login |
+|---|---|
+| ![MegaBlog add post](docs/screenshots/blog-add-post.png) | ![MegaBlog login](docs/screenshots/blog-login.png) |
+
+<img src="docs/screenshots/mobile-blog.png" alt="MegaBlog on mobile" width="300" />
+
+> The blog needs an Appwrite project: a database with a posts collection (`title`, `content`, `featuredImage`, `status`, `userId`) and a storage bucket. Put the IDs in `basic-blog/.env`; `.env.example` lists the keys. These screenshots use sample posts.
+
+---
+
+## Running a project
+
+Each project is a separate Vite app:
 
 ```bash
-git clone https://github.com/your-username/your-repository.git
-```
-
-Navigate to the desired project and install dependencies:
-
-```bash
-cd projects/color-changer
+git clone https://github.com/themazharhussain/reactjs-projects-learning.git
+cd reactjs-projects-learning/<project-folder>
 npm install
+npm run dev
 ```
 
-Run the project locally:
-
-```bash
-npm start
-```
-
-The app will be available at `http://localhost:3000`.
-
-## Contributing
-
-Contributions are welcome! Please follow these steps:
-
-1. Fork the repository.
-2. Create a new branch (`git checkout -b feature/YourFeature`).
-3. Commit your changes (`git commit -m 'Add some feature'`).
-4. Push to the branch (`git push origin feature/YourFeature`).
-5. Open a Pull Request.
-
-## Collaboration
-
-If you'd like to collaborate on this repository:
-
-- Share your ideas and suggestions by opening an issue.
-- Reach out via email at [mazherhussain926@gmail.com](mailto:mazherhussain926@gmail.com) or GitHub discussions for more interactive collaboration.
-- Let’s build something amazing together!
+Project folders: `color-changer`, `password-generator`, `currency-converter`, `theme-toggler`, `todo-localstorage-context`, `todo-redux-toolkit`, `basic-blog`.

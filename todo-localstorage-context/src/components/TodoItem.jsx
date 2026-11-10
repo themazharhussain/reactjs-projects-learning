@@ -1,4 +1,4 @@
-import React, { useState ,useContext} from "react";
+import React, { useState } from "react";
 import { useTodoContext } from "../contexts";
 
 function TodoItem({ todo }) {
@@ -7,7 +7,13 @@ function TodoItem({ todo }) {
   const { deleteTodo, toggleTodo, editTodo } = useTodoContext();
 
   const handleEditTodo = () => {
-    editTodo(todo.id, { ...todo, title: todoTitle });
+    const title = todoTitle.trim();
+    if (!title) {
+      setTodoTitle(todo.title);
+    } else {
+      editTodo(todo.id, { ...todo, title });
+      setTodoTitle(title);
+    }
     setIsTodoEditable(false);
   };
   const handleToggleTodoCompleted = () => {
@@ -23,7 +29,7 @@ function TodoItem({ todo }) {
       <input
         type="checkbox"
         className="cursor-pointer"
-        checked={todo.isCompleted}
+        checked={!!todo.isCompleted}
         onChange={handleToggleTodoCompleted}
       />
       <input
@@ -33,6 +39,7 @@ function TodoItem({ todo }) {
         } ${todo.isCompleted ? "line-through" : ""}`}
         value={todoTitle}
         onChange={(e) => setTodoTitle(e.target.value)}
+        onKeyDown={(e) => e.key === "Enter" && isTodoEditable && handleEditTodo()}
         readOnly={!isTodoEditable}
       />
       {/* Edit, Save Button */}
@@ -45,7 +52,8 @@ function TodoItem({ todo }) {
             handleEditTodo();
           } else setIsTodoEditable((prev) => !prev);
         }}
-        disabled={todo.completed}
+        disabled={todo.isCompleted}
+        aria-label={isTodoEditable ? "Save todo" : "Edit todo"}
       >
         {isTodoEditable ? "📁" : "✏️"}
       </button>
@@ -53,6 +61,7 @@ function TodoItem({ todo }) {
       <button
         className="inline-flex w-8 h-8 rounded-lg text-sm border border-black/10 justify-center items-center bg-gray-50 hover:bg-gray-100 shrink-0"
         onClick={() => deleteTodo(todo.id)}
+        aria-label="Delete todo"
       >
         ❌
       </button>

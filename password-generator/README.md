@@ -1,8 +1,12 @@
-# React + Vite
+# Password Generator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Generates secure random passwords with a chosen length, numbers and symbols, plus a strength meter and copy button.
 
-Currently, two official plugins are available:
+![Password Generator](../docs/screenshots/password-generator.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev
+```
+
+Part of [React.js Learning Projects](../README.md).

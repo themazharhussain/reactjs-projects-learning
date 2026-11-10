@@ -3,15 +3,15 @@ import { TodoForm, TodoItem } from "./components";
 import { TodoContextProvider } from "./contexts";
 
 function App() {
-  const [todos, setTodos] = useState([]);
-
-  //load todos from local storage
-  useEffect(() => {
-    const storedTodos = JSON.parse(localStorage.getItem("todos"));
-    if (storedTodos && storedTodos.length > 0) {
-      setTodos(storedTodos);
+  // load todos from local storage once, before the first render
+  const [todos, setTodos] = useState(() => {
+    try {
+      const storedTodos = JSON.parse(localStorage.getItem("todos"));
+      return Array.isArray(storedTodos) ? storedTodos : [];
+    } catch {
+      return [];
     }
-  }, []);
+  });
 
   // set todos in local storage
   useEffect(() => {
@@ -37,7 +37,8 @@ function App() {
   // toggle isCompleted
   const toggleTodo = (id) => {
     setTodos((prevTodos) =>
-      prevTodos.map((eachTodo) =>eachTodo.id === id ? { ...eachTodo, isCompleted: true} : eachTodo
+      prevTodos.map((eachTodo) =>
+        eachTodo.id === id ? { ...eachTodo, isCompleted: !eachTodo.isCompleted } : eachTodo
       )
     );
   };
@@ -54,6 +55,14 @@ function App() {
           <div className="mb-4">
             <TodoForm />
           </div>
+          {todos.length > 0 && (
+            <p className="text-sm text-white/70 mb-3">
+              {todos.filter((t) => t.isCompleted).length} of {todos.length} completed
+            </p>
+          )}
+          {todos.length === 0 && (
+            <p className="text-center text-white/60 py-6">No todos yet. Add your first one above.</p>
+          )}
           <div className="flex flex-wrap gap-y-3">
             {todos.map((eachTodo) => (
               <div className="w-full" key={eachTodo.id}>

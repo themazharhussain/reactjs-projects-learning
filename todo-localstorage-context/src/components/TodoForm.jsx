@@ -6,10 +6,11 @@ function TodoForm() {
   const { addTodo } = useTodoContext();
   const handleSubmitTodo = (e) => {
     e.preventDefault();
-    if (!todo) return;
+    const title = todo.trim();
+    if (!title) return;
     addTodo({
-      title: todo,
-      iscompleted: false,
+      title,
+      isCompleted: false,
     });
     setTodo("");
   };

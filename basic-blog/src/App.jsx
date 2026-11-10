@@ -20,14 +20,14 @@ function App() {
       }
     })
     .finally(() => setLoading(false))
-  }, [])
+  }, [dispatch])
   
   return !loading ? (
-    <div className='min-h-screen flex flex-wrap content-between bg-gray-400'>
+    <div className='min-h-screen flex flex-wrap content-between bg-slate-100 text-gray-900'>
       <div className='w-full block'>
         <Header />
-        <main>
-        TODO:  <Outlet />
+        <main className='min-h-[60vh]'>
+          <Outlet />
         </main>
         <Footer />
       </div>

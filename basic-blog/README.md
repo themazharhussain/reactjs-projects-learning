@@ -1,8 +1,14 @@
-# React + Vite
+# MegaBlog
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A blog with Appwrite auth, React Router, Redux Toolkit, React Hook Form and a TinyMCE editor.
 
-Currently, two official plugins are available:
+Copy `.env.example` to `.env` and fill in your Appwrite project, database, collection and bucket IDs.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+![MegaBlog](../docs/screenshots/blog-home.png)
+
+```bash
+npm install
+npm run dev
+```
+
+Part of [React.js Learning Projects](../README.md).

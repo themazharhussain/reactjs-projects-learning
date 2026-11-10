@@ -6,6 +6,7 @@ function AddTodo() {
   const dispatch = useDispatch();
   const handleAddTodo = (e) => {
     e.preventDefault();
+    if (!input.trim()) return;
     dispatch(addTodo(input));
     setInput("");
   };
@@ -13,7 +14,7 @@ function AddTodo() {
   return (
     <form
       onSubmit={handleAddTodo}
-      className="flex flex-col items-center bg-gray-100 p-6 rounded-lg shadow-md w-80 mx-auto"
+      className="flex flex-col items-center bg-gray-100 p-6 rounded-lg shadow-md w-full max-w-sm mx-auto"
     >
       <input
         type="text"

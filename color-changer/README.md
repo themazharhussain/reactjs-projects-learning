@@ -1,8 +1,12 @@
-# React + Vite
+# Color Changer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Pick a color and the page background changes.
 
-Currently, two official plugins are available:
+![Color Changer](../docs/screenshots/color-changer.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev
+```
+
+Part of [React.js Learning Projects](../README.md).

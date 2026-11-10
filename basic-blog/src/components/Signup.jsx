@@ -15,10 +15,10 @@ function Signup() {
     const create = async(data) => {
         setError("")
         try {
-            const userData = await authService.createAccount(data)
-            if (userData) {
+            const session = await authService.createAccount(data)
+            if (session) {
                 const userData = await authService.getCurrentUser()
-                if(userData) dispatch(login(userData));
+                if (userData) dispatch(login({ userData }));
                 navigate("/")
             }
         } catch (error) {
@@ -46,7 +46,7 @@ function Signup() {
                 </p>
                 {error && <p className="text-red-600 mt-8 text-center">{error}</p>}
 
-                <form onSubmit={handleSubmit(create)}>
+                <form onSubmit={handleSubmit(create)} className="mt-8">
                     <div className='space-y-5'>
                         <Input
                         label="Full Name: "
@@ -72,7 +72,9 @@ function Signup() {
                         type="password"
                         placeholder="Enter your password"
                         {...register("password", {
-                            required: true,})}
+                            required: true,
+                            minLength: { value: 8, message: "Password must be at least 8 characters" },
+                        })}
                         />
                         <Button type="submit" className="w-full">
                             Create Account

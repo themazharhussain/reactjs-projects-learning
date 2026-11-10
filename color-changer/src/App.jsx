@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 
+
 function App() {
   const [color, setColor] = useState("bg-black");
   const colors = [
@@ -32,16 +33,22 @@ function App() {
   };
 
   return (
-    <div className={`${color} h-screen w-full transition-all duration-500`}>
-      <div className="absolute bottom-0 left-0 right-0 mx-auto mb-6 w-11/12 md:w-3/4 lg:w-1/2 p-6 bg-white shadow-lg rounded-2xl">
+    <div className={`${color} min-h-screen w-full transition-colors duration-500`}>
+      <div className="fixed bottom-0 left-0 right-0 mx-auto mb-6 w-11/12 md:w-3/4 lg:w-1/2 p-6 bg-white shadow-lg rounded-2xl">
         <h1 className="text-center text-lg font-semibold text-gray-700 mb-4">
           Pick a Background Color
         </h1>
+        <p className="text-center text-sm text-gray-500 -mt-2 mb-4">
+          Current: {colors.find((c) => c.colorCode === color)?.name}
+        </p>
         <div className="flex flex-wrap justify-center gap-3">
-          {colors.map((item, index) => (
+          {colors.map((item) => (
             <button
-              key={index}
-              className={`${item.colorCode} ${item.hoverColor} w-20 h-8 rounded-3xl text-white text-sm font-medium transition-all duration-300 transform hover:scale-105 shadow-md`}
+              key={item.name}
+              aria-pressed={color === item.colorCode}
+              className={`${item.colorCode} ${item.hoverColor} w-20 h-8 rounded-3xl text-white text-sm font-medium transition-all duration-300 transform hover:scale-105 shadow-md ${
+                color === item.colorCode ? "ring-2 ring-offset-2 ring-gray-800" : ""
+              }`}
               onClick={() => handleColorChanger(item.colorCode)}
             >
               {item.name}

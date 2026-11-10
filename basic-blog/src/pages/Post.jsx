@@ -24,6 +24,7 @@ export default function Post() {
     }, [slug, navigate]);
 
     const deletePost = () => {
+        if (!window.confirm("Delete this post?")) return;
         appwriteService.deletePost(post.$id).then((status) => {
             if (status) {
                 appwriteService.deleteFile(post.featuredImage);
@@ -39,7 +40,7 @@ export default function Post() {
                     <img
                         src={appwriteService.getFilePreview(post.featuredImage)}
                         alt={post.title}
-                        className="rounded-xl"
+                        className="rounded-xl max-h-[480px] object-cover"
                     />
 
                     {isAuthor && (
